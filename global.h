@@ -13,9 +13,11 @@
 #include "timer0.h"
 #include "gpio.h"
 #include "usart.h"
+#include "adc.h"
 
 #define LED_DEBUG_PIN   13
-#define LED_GREEN_PIN    12
+#define LED_GREEN_PIN   12
 #define SW1_PIN         7
+#define POT_PIN         0
 
 #endif
