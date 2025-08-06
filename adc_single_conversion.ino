@@ -8,8 +8,9 @@ int main(void) {
   char str[20];
 
   #define AVE_NUM       4
+  uint16_t ADC_write = 0;
   uint16_t ADC_value[AVE_NUM] = {0};
-  uint32_t ADC_sum;
+  uint32_t ADC_sum  = 0;
   uint8_t i;
 
   SYS_Error_Check(SYS_Init());
@@ -32,16 +33,21 @@ int main(void) {
         toggle = 1;
       }
 
-      for(i = AVE_NUM - 1; i > 0; i--){ 
-        ADC_value[i] = ADC_value[i - 1];
-      }
-      SYS_Error_Check(ADC_Read_Single(POT_PIN, &ADC_value[0]));
+      // for(i = AVE_NUM - 1; i > 0; i--){ 
+      //   ADC_value[i] = ADC_value[i - 1];
+      // }
+      // SYS_Error_Check(ADC_Read_Single(POT_PIN, &ADC_value[0]));
 
-      ADC_sum = 0;
+      // ADC_sum = 0;
 
-      for (i = 0; i < AVE_NUM; i++) {
-        ADC_sum += ADC_value[i];
-      }
+      // for (i = 0; i < AVE_NUM; i++) {
+      //   ADC_sum += ADC_value[i];
+      // }
+
+      ADC_sum -= ADC_value[ADC_write];
+      SYS_Error_Check(ADC_Read_Single(POT_PIN, &ADC_value[ADC_write]));
+      ADC_sum = ADC_value[ADC_write];
+      ADC_write = (ADC_write + 1) & (AVE_NUM - 1);
       sprintf(str, "ADC {ave} = %u\n", ADC_sum / AVE_NUM);
       SYS_Error_Check(USART_Write_String(str, strlen(str)));
 
