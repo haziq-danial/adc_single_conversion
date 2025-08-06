@@ -6,7 +6,7 @@ int32_t ADC_Init(void) {
   return ADC_SUCCESS;
 }
 
-int32_t ADC_Read_Single(uint8_t ch, uint8_t* value) {
+int32_t ADC_Read_Single(uint8_t ch, uint16_t* value) {
   if (ch > ADC_MAX) return ADC_ERROR_RANGE;
 
   ADMUX &= ~0x0F; //set channel

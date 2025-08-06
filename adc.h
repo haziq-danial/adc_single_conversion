@@ -17,7 +17,7 @@ extern "C" {
 
 
 extern int32_t ADC_Init(void);
-extern int32_t ADC_Read_Single(uint8_t ch, uint8_t* value);
+extern int32_t ADC_Read_Single(uint8_t ch, uint16_t* value);
 
 #ifdef __cplusplus
 }
